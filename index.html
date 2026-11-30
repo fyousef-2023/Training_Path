@@ -423,6 +423,9 @@
   .task-head{flex-wrap:wrap;}
   .srow{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px;}
   .srow>span:first-child{flex:1 1 200px; min-width:0;}
+  .rep{display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;}
+  .rep label{display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:700; color:var(--text-dim);}
+  .rep input{font:inherit; padding:8px 10px; border:1.5px solid var(--border); border-radius:10px; background:var(--surface-2); color:var(--text);}
 </style>
 
 <div class="wrap">
@@ -468,7 +471,7 @@
 <button type="button" id="langBtn" class="lang-btn" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 4 5.9 4 9.5s-1.4 6.8-4 9.5c-2.6-2.7-4-5.9-4-9.5s1.4-6.8 4-9.5z"/></svg><span id="langTxt">EN</span></button>
 
 <script>
-const EN = {"مراجعة ونقاش، ثم اختبار شفهي، ثم الإجابة عن الأسئلة والاستفسارات الناتجة عن تطبيق الويبينار أو محتوى اليوم. أسئلة مقترحة للاختبار الشفهي:": "Review and discussion, then an oral quiz, then answering the questions and inquiries arising from the webinar application or the day's content. Suggested oral quiz questions:", "حُفظ": "Saved", "حذف المتدرب": "Remove trainee", "أيام تدريب": "Training Days", "تسجيل هذه الجلسة غير متاح بعد. سيُضاف قريباً.": "This session's recording is not available yet. It will be added soon.", "الحالة": "Status", "تم اعتماد اليوم": "Day approved", "استراحة + مراجعة + تاسكات": "Break + Review + Tasks", "استراحة": "Break", "بعد التحقق تُفتح مادة الجلسة.": "The session material unlocks after verification.", "تم الإرسال": "Submitted", "اليوم": "Day", "تقدّمك في البرنامج": "Your progress in the program", "مراجعة مادة الجلسات": "Reviewing session material", "الاختبار": "Quiz", "مفتوح": "Open", "افتح اليوم يدوياً": "Open day manually", "حضور الجلسات": "Session attendance", "رمز الأدمن": "Admin PIN", "اختبارات شفهية": "Oral Quizzes", "اختبار": "Quiz", "لوحة الأدمن": "Admin Panel", "كل يوم معتمد يضيف 20% من البرنامج": "Each approved day adds 20% of the program", "إرسال اليوم للاعتماد": "Submit the day for approval", "يُحتسب فقط أثناء ظهور هذه الصفحة، والتسريع أو التقديم لا يختصر الوقت.": "Counted only while this page is visible; speeding up or skipping does not shorten the time.", "تم الإرسال — بانتظار اعتماد المدرب": "Submitted — awaiting trainer approval", "لم تتم": "Not done", "البوابة": "Portal", "رمز غير صحيح": "Incorrect code", "تم": "Done", "رابط الاختبار الختامي — يُضاف لاحقاً": "Final quiz link — to be added later", "اكتب سؤالاً أو مشاركة": "Write a question or contribution", "وقت المشاهدة": "Watch time", "مغلق حتى يعتمد المدرب اليوم السابق": "Locked until the trainer approves the previous day", "تم تطبيقه": "Applied", "الاختبار الختامي الشامل": "Comprehensive Final Quiz", "محاولات كثيرة، انتظر دقيقة": "Too many attempts, wait a minute", "تاسكات + وقت حر": "Tasks + Free Time", "لا يوجد متدربون بعد": "No trainees yet", "الاسم": "Name", "أسئلة المتدرب": "Trainee questions", "كل الأيام مفتوحة لك. أضف متدرباً ليصلك رمز دخوله، واضغط على متدرب لتقييمه.": "All days are open to you. Add a trainee to get their access code, and select a trainee to review them.", "أدخل كلمة التحقق التي وردت في التسجيل لفتح مادة الجلسة": "Enter the check word mentioned in the recording to unlock the session material", "رابط الاختبار — يُضاف لاحقاً": "Quiz link — to be added later", "اختبارات": "Quizzes", "اسم المتدرب": "Trainee name", "اضغط مرة أخرى للتأكيد": "Press again to confirm", "ألغِ إنهاء الجلسة": "Undo session completion", "المسار": "Path", "تأكيد": "Confirm", "تعذّر الاتصال بالخادم": "Could not reach the server", "معدّل العلامات": "Average mark", "مسار اليوم": "Day Path", "حُذف": "Removed", "تمت": "Done", "اعتمد الجلسة يدوياً": "Mark session done manually", "خروج الأدمن": "Admin sign-out", "وقت المشاهدة المحتسب": "Counted watch time", "ألغِ الاعتماد": "Revoke approval", "حذف": "Remove", "أغلق اليوم يدوياً": "Close day manually", "الجلسات المنجزة": "Sessions completed", "تطبيق التاسكات": "Applying the tasks", "تظهر خانة كلمة التحقق بعد اكتمال وقت المشاهدة.": "The check-word field appears once the viewing time is complete.", "الكلمة غير صحيحة": "Incorrect word", "معتمد": "Approved", "إضافة متدرب": "Add trainee", "إضافة": "Add", "أنهِ كل أجزاء اليوم بالترتيب لتفعيل الإرسال": "Finish every part of the day, in order, to enable submitting", "تاسكاً (منها الويبينار يومياً)": "Tasks (including the daily webinar)", "التقدم": "Progress", "جلسة تدريبية": "Training Sessions", "جارٍ التحميل…": "Loading…", "مقفل": "Locked", "إعادة مشاهدة التسجيل": "Watch the recording again", "تسجيل الخروج": "Sign out", "ملاحظة المدرب": "Trainer note", "رابط التاسك — يُضاف لاحقاً": "Task link — to be added later", "تعذّر الوصول إلى الخادم الآن. حاول لاحقاً.": "Could not reach the server right now. Please try again later.", "أُلغي الاعتماد": "Approval revoked", "رمز الدخول": "Access code", "دخول": "Sign in", "تعذّر الحفظ": "Could not save", "ثابت": "Fixed", "المشاركة وطرح الأسئلة": "Participation and questions", "بانتظار الاعتماد": "Awaiting approval", "أنهيت الاختبار": "I finished the quiz", "التفاصيل": "Details", "أدخل رمز الدخول الذي أعطاك إياه المدرب. يُفتح اليوم الأول، ويُفتح كل جزء بعد إنهاء الذي قبله.": "Enter the access code your trainer gave you. Day 1 is open, and each part opens once you finish the one before it.", "الأيام المعتمدة": "Approved days", "دخول الأدمن": "Admin sign-in", "قيد العمل": "In progress", "اعتمد اليوم": "Approve day", "المطلوب": "Required", "المعدل": "Average", "يُفتح بعد إنهاء الجزء السابق.": "Opens after you finish the previous part.", "تم فتح مادة الجلسة": "Session material unlocked", "نقطة": "pts", "تاسك": "Task", "لم يُضبط رابط الخادم بعد. اتبع خطوات الإعداد ثم ضع الرابط في الصفحة.": "The server URL is not set yet. Follow the setup steps, then paste the URL into the page.", "يُقيَّم من المدرب": "Graded by the trainer", "احفظ التقييم": "Save review", "مرحباً بك في مسار التدريب": "Welcome to the Training Path", "الجلسة الثالثة — ختامية + شفهي": "Third Session — Closing + Oral Quiz", "لا أسئلة": "No questions", "مقترح": "suggested"};
+const EN = {"الاختبار الختامي الشامل": "Comprehensive Final Quiz", "مرحباً بك في مسار التدريب": "Welcome to the Training Path", "لا يوجد متدربون بعد": "No trainees yet", "دخول الأدمن": "Admin sign-in", "مقترح": "suggested", "المعدل": "Average", "قيد العمل": "In progress", "حُفظ": "Saved", "رمز الأدمن": "Admin PIN", "الاسم": "Name", "المسار": "Path", "افتح اليوم يدوياً": "Open day manually", "حذف": "Remove", "تنزيل التقرير": "Download report", "حذف المتدرب": "Remove trainee", "حُذف": "Removed", "المطلوب": "Required", "يُحتسب فقط أثناء ظهور هذه الصفحة، والتسريع أو التقديم لا يختصر الوقت.": "Counted only while this page is visible; speeding up or skipping does not shorten the time.", "رابط الاختبار — يُضاف لاحقاً": "Quiz link — to be added later", "لوحة الأدمن": "Admin Panel", "جارٍ التحميل…": "Loading…", "أدخل كلمة التحقق التي وردت في التسجيل لفتح مادة الجلسة": "Enter the check word mentioned in the recording to unlock the session material", "مسار اليوم": "Day Path", "الاختبار": "Quiz", "تعذّر الوصول إلى الخادم الآن. حاول لاحقاً.": "Could not reach the server right now. Please try again later.", "أيام تدريب": "Training Days", "اختبار": "Quiz", "تم اعتماد اليوم": "Day approved", "تقرير البرنامج (Word)": "Program report (Word)", "تاسكاً (منها الويبينار يومياً)": "Tasks (including the daily webinar)", "ألغِ إنهاء الجلسة": "Undo session completion", "تم الإرسال": "Submitted", "تم الإرسال — بانتظار اعتماد المدرب": "Submitted — awaiting trainer approval", "رمز الدخول": "Access code", "كل يوم معتمد يضيف 20% من البرنامج": "Each approved day adds 20% of the program", "تاسك": "Task", "الأيام المعتمدة": "Approved days", "مراجعة مادة الجلسات": "Reviewing session material", "المشاركة وطرح الأسئلة": "Participation and questions", "مفتوح": "Open", "إعادة مشاهدة التسجيل": "Watch the recording again", "تم تطبيقه": "Applied", "محاولات كثيرة، انتظر دقيقة": "Too many attempts, wait a minute", "حضور الجلسات": "Session attendance", "إضافة متدرب": "Add trainee", "ثابت": "Fixed", "من تاريخ (اختياري)": "From date (optional)", "تقدّمك في البرنامج": "Your progress in the program", "تأكيد": "Confirm", "تظهر خانة كلمة التحقق بعد اكتمال وقت المشاهدة.": "The check-word field appears once the viewing time is complete.", "لم تتم": "Not done", "كل الأيام مفتوحة لك. أضف متدرباً ليصلك رمز دخوله، واضغط على متدرب لتقييمه.": "All days are open to you. Add a trainee to get their access code, and select a trainee to review them.", "استراحة + مراجعة + تاسكات": "Break + Review + Tasks", "جلسة تدريبية": "Training Sessions", "تعذّر الحفظ": "Could not save", "أنهيت الاختبار": "I finished the quiz", "رابط الاختبار الختامي — يُضاف لاحقاً": "Final quiz link — to be added later", "إرسال اليوم للاعتماد": "Submit the day for approval", "الجلسات المنجزة": "Sessions completed", "نقطة": "pts", "أغلق اليوم يدوياً": "Close day manually", "بعد التحقق تُفتح مادة الجلسة.": "The session material unlocks after verification.", "الجلسة التدريبية الأولى": "First Training Session", "وقت المشاهدة المحتسب": "Counted watch time", "مقفل": "Locked", "التقدم": "Progress", "اعتمد اليوم": "Approve day", "ملاحظة المدرب": "Trainer note", "تطبيق التاسكات": "Applying the tasks", "الجلسة الثالثة — ختامية + شفهي": "Third Session — Closing + Oral Quiz", "لا أسئلة": "No questions", "تسجيل هذه الجلسة غير متاح بعد. سيُضاف قريباً.": "This session's recording is not available yet. It will be added soon.", "لم يُضبط رابط الخادم بعد. اتبع خطوات الإعداد ثم ضع الرابط في الصفحة.": "The server URL is not set yet. Follow the setup steps, then paste the URL into the page.", "التفاصيل": "Details", "تقرير اليوم (Word)": "Day report (Word)", "تمت": "Done", "أسئلة المتدرب": "Trainee questions", "اليوم": "Day", "معتمد": "Approved", "تم": "Done", "وقت المشاهدة": "Watch time", "احفظ التقييم": "Save review", "اضغط مرة أخرى للتأكيد": "Press again to confirm", "معدّل العلامات": "Average mark", "أُلغي الاعتماد": "Approval revoked", "البوابة": "Portal", "بانتظار الاعتماد": "Awaiting approval", "يُفتح بعد إنهاء الجزء السابق.": "Opens after you finish the previous part.", "اعتُمد اليوم السابق. يُفتح هذا اليوم غداً.": "The previous day is approved. This day opens tomorrow.", "مغلق حتى يعتمد المدرب اليوم السابق": "Locked until the trainer approves the previous day", "استراحة": "Break", "أدخل رمز الدخول الذي أعطاك إياه المدرب. يُفتح اليوم الأول، ويُفتح كل جزء بعد إنهاء الذي قبله.": "Enter the access code your trainer gave you. Day 1 is open, and each part opens once you finish the one before it.", "اختبارات": "Quizzes", "اعتمد الجلسة يدوياً": "Mark session done manually", "تم فتح مادة الجلسة": "Session material unlocked", "اسم المتدرب": "Trainee name", "دخول": "Sign in", "إلى تاريخ (اختياري)": "To date (optional)", "الحالة": "Status", "مراجعة ونقاش، ثم اختبار شفهي، ثم الإجابة عن الأسئلة والاستفسارات الناتجة عن تطبيق الويبينار أو محتوى اليوم. أسئلة مقترحة للاختبار الشفهي:": "Review and discussion, then an oral quiz, then answering the questions and inquiries arising from the webinar application or the day's content. Suggested oral quiz questions:", "ألغِ الاعتماد": "Revoke approval", "الكلمة غير صحيحة": "Incorrect word", "تعذّر الاتصال بالخادم": "Could not reach the server", "تاسكات + وقت حر": "Tasks + Free Time", "إضافة": "Add", "رمز غير صحيح": "Incorrect code", "اكتب سؤالاً أو مشاركة": "Write a question or contribution", "أنهِ كل أجزاء اليوم بالترتيب لتفعيل الإرسال": "Finish every part of the day, in order, to enable submitting", "يُقيَّم من المدرب": "Graded by the trainer", "رابط التاسك — يُضاف لاحقاً": "Task link — to be added later", "تسجيل الخروج": "Sign out", "خروج الأدمن": "Admin sign-out", "اختبارات شفهية": "Oral Quizzes"};
 let LANG = 'ar';
 try{ if(localStorage.getItem('csmLang')==='en') LANG='en'; }catch(e){}
 const T = s => {
@@ -653,7 +656,7 @@ function adminHTML(){
   }).join('');
   if(!rows) rows=`<tr><td colspan="5" class="muted">${T('لا يوجد متدربون بعد')}</td></tr>`;
   return `<div class="pcard admin"><div class="ptop"><div><h2>${T('لوحة الأدمن')}</h2><p class="muted">${T('كل الأيام مفتوحة لك. أضف متدرباً ليصلك رمز دخوله، واضغط على متدرب لتقييمه.')}</p></div></div>
-    <form class="nameform" id="addForm"><input id="addName" type="text" maxlength="60" placeholder="${T('اسم المتدرب')}" required><button class="btn" type="submit">${T('إضافة متدرب')}</button></form>
+    <form class="nameform" id="addForm"><input id="addName" type="text" maxlength="60" placeholder="${T('اسم المتدرب')}" required><button class="btn" type="submit">${T('إضافة متدرب')}</button><button class="btn ghost" type="button" data-act="export">${T('تنزيل التقرير')}</button></form>
     ${NEWCODE?`<p class="subm">${esc(NEWCODE.name)} — ${T('رمز الدخول')}: <b dir="ltr" class="code">${esc(NEWCODE.code)}</b></p>`:''}
     <div class="tscroll"><table class="ttable"><thead><tr><th>${T('الاسم')}</th><th>${T('رمز الدخول')}</th><th>${T('التقدم')}</th><th>${T('المعدل')}</th><th>${T('الحالة')}</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${SEL&&TRAINEES[SEL]?editorHTML(SEL):''}</div>`;
@@ -678,11 +681,12 @@ function editorHTML(id){
       <div class="qs"><b>${T('أسئلة المتدرب')}</b>${qs.length?`<ol>${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`:`<span class="muted small"> ${T('لا أسئلة')}</span>`}</div>
       <div class="scgrid">${inputs}</div>
       <label class="nt"><span>${T('ملاحظة المدرب')}</span><textarea id="nt_${k}" rows="2" maxlength="600">${esc(r&&r.note||'')}</textarea></label>
-      <div class="eact"><button class="btn ghost" data-act="saverev" data-day="${i}">${T('احفظ التقييم')}</button>
+      <div class="eact"><button class="btn ghost" data-act="saverev" data-day="${i}">${T('احفظ التقييم')}</button><button class="btn ghost" data-act="repday" data-day="${i}">${T('تقرير اليوم (Word)')}</button>
       ${ap?`<button class="btn ghost" data-act="revoke" data-day="${i}">${T('ألغِ الاعتماد')}</button>`:`<button class="btn" data-act="approve" data-day="${i}">${T('اعتمد اليوم')}</button>`}
       ${i>0?`<button class="btn ghost" data-act="force" data-day="${i}">${forced?T('أغلق اليوم يدوياً'):T('افتح اليوم يدوياً')}</button>`:''}</div></div>`;
   }).join('');
-  return `<div class="editor"><div class="ehead"><h3>${esc(t.name||'')}</h3><button class="btn ghost" data-act="rm" data-uid="${esc(id)}">${T('حذف المتدرب')}</button></div>${dys}</div>`;
+  return `<div class="editor"><div class="ehead"><h3>${esc(t.name||'')}</h3><button class="btn ghost" data-act="rm" data-uid="${esc(id)}">${T('حذف المتدرب')}</button></div>
+    <div class="rep"><label>${T('من تاريخ (اختياري)')}<input type="date" id="repFrom" value="${esc(repDates(id).from)}"></label><label>${T('إلى تاريخ (اختياري)')}<input type="date" id="repTo" value="${esc(repDates(id).to)}"></label><button class="btn" type="button" data-act="repall">${T('تقرير البرنامج (Word)')}</button></div>${dys}</div>`;
 }
 
 /* ---------- trainee day UI ---------- */
@@ -730,7 +734,7 @@ function dayCheckHTML(d,i){
   let result='';
   if(ap){
     const sc=(r&&r.scores)||{};
-    result=`<div class="result"><div class="rbig">${dayTotal(r)}<small>/100</small></div><div class="rlist">${CRIT.filter(([c2])=>mx[c2]!=null).map(([c2,lbl])=>`<span>${T(lbl)}: <b>${sc[c2]!=null?sc[c2]:0}/${mx[c2]}</b></span>`).join('')}${r&&r.note?`<p class="rnote"><b>${T('ملاحظة المدرب')}:</b> ${esc(r.note)}</p>`:''}</div></div>`;
+    result=`<div class="result"><div class="rbig">${dayTotal(r)}<small>/100</small></div><div class="rlist">${CRIT.filter(([c2])=>mx[c2]!=null).map(([c2,lbl])=>`<span>${T(lbl)}: <b>${sc[c2]!=null?sc[c2]:0}/${mx[c2]}</b></span>`).join('')}</div></div>`;
   }
   let foot='';
   if(!ap){
@@ -757,13 +761,13 @@ function render(){
   if(ACTIVE>=ds.length || !isOpen(ACTIVE)) ACTIVE=0;
   tabsEl.innerHTML = ds.map((d,i)=>{
     const op=isOpen(i);
-    return `<button type="button" class="day-tab ${i===ACTIVE?'active':''} ${op?'':'locked'}" data-idx="${i}" ${op?'':'aria-disabled="true"'} style="--dc:var(${d.c});--dt:var(${d.t})"><span class="num">${d.num}${op?'':' 🔒'}</span><span class="lbl">${T(d.titleAr)}</span></button>`;
+    return `<button type="button" class="day-tab ${i===ACTIVE?'active':''} ${op?'':'locked'}" data-idx="${i}" ${op?'':'aria-disabled="true"'} style="--dc:var(${d.c});--dt:var(${d.t})"><span class="num">${d.num}${op?'':(d.wait?' 🕓':' 🔒')}</span><span class="lbl">${T(d.titleAr)}</span></button>`;
   }).join('');
   panelsEl.innerHTML = ds.map((d,i)=>{
     const head=`<div class="day-head"><span class="badge">${d.num}</span><div><h2>${T('اليوم')} ${d.num}: ${T(d.titleAr)}</h2>${LANG==='en'?'':`<p class="sub">${d.titleEn}</p>`}</div></div>`;
     const wrap=inner=>`<section class="day-panel ${i===ACTIVE?'active':''}" data-idx="${i}" style="--dc:var(${d.c});--dt:var(${d.t})">${head}${inner}</section>`;
     if(ADMIN) return wrap(`<div class="timeline">${d.blocks.map(b=>renderBlock(b,d,null)).join('')}</div>`);
-    if(!d.open) return wrap(`<div class="lockbox">🔒 ${T('مغلق حتى يعتمد المدرب اليوم السابق')}</div>`);
+    if(!d.open) return wrap(`<div class="lockbox">🔒 ${d.wait?T('اعتُمد اليوم السابق. يُفتح هذا اليوم غداً.'):T('مغلق حتى يعتمد المدرب اليوم السابق')}</div>`);
     return wrap(`<div class="timeline">${d.blocks.map(b=>traineeBlockHTML(b,d)).join('')}</div>${dayCheckHTML(d,i)}`);
   }).join('');
   applyStatic();
@@ -821,7 +825,7 @@ document.addEventListener('click',e=>{
   const tab=e.target.closest('.day-tab');
   if(tab){
     const i=+tab.dataset.idx;
-    if(!isOpen(i)){ toast(T('مغلق حتى يعتمد المدرب اليوم السابق')); return; }
+    if(!isOpen(i)){ toast(days()[i]&&days()[i].wait?T('اعتُمد اليوم السابق. يُفتح هذا اليوم غداً.'):T('مغلق حتى يعتمد المدرب اليوم السابق')); return; }
     ACTIVE=i;
     document.querySelectorAll('.day-tab').forEach(x=>x.classList.toggle('active',x===tab));
     document.querySelectorAll('.day-panel').forEach(x=>x.classList.toggle('active',+x.dataset.idx===i));
@@ -837,6 +841,7 @@ document.addEventListener('click',e=>{
   if(act==='sel'){ SEL = SEL===el.dataset.uid ? null : el.dataset.uid; render(); return; }
   const di=+el.dataset.day, d=ds[di], k=d&&dk(d);
   if(ADMIN){
+    if(act==='export'){ exportReport(); return; }
     if(act==='rm'){
       if(el.dataset.arm!=='1'){ el.dataset.arm='1'; el.textContent=T('اضغط مرة أخرى للتأكيد'); setTimeout(()=>{ if(el.isConnected){ el.dataset.arm='0'; el.textContent=T('حذف المتدرب'); } },4000); return; }
       const uid=el.dataset.uid; SEL=null;
@@ -845,6 +850,8 @@ document.addEventListener('click',e=>{
     }
     if(!SEL) return;
     const uid=SEL;
+    if(act==='repall'){ reportProgram(uid); return; }
+    if(act==='repday'){ reportDay(uid,di); return; }
     if(act==='blockdone'){
       const bk=el.dataset.bk, val=+el.dataset.val;
       enqueue(async()=>{ await API('admin_blockdone',{pin:PIN,code:uid,bk,val}); const t=TRAINEES[uid]; t.done=t.done||{}; if(val) t.done[bk]=Date.now(); else delete t.done[bk]; refresh(); },'حُفظ');
@@ -925,6 +932,28 @@ document.getElementById('langBtn').addEventListener('click',()=>{
   render(); adminBar();
 });
 
+/* ---------- report export ---------- */
+function exportReport(){
+  const ds=days(), ids=Object.keys(TRAINEES);
+  if(!ids.length){ toast(T('لا يوجد متدربون بعد')); return; }
+  const fmt=ts=>ts?new Date(ts).toLocaleString('en-GB',{hour12:false}):'';
+  const H=['المتدرب','رمز الدخول','التقدم الكلي %','اليوم','الحالة','الجلسات المنجزة','وقت المشاهدة (دقيقة)','التاسكات المنجزة','عدد الأسئلة','أسئلة المتدرب','حضور الجلسات','مراجعة المادة','تطبيق التاسكات','المشاركة','الاختبار','المجموع من 100','ملاحظة المدرب','تاريخ الإرسال','تاريخ الاعتماد'];
+  const rows=[H];
+  ids.sort((a,b)=>String(TRAINEES[a].name||'').localeCompare(String(TRAINEES[b].name||''),'ar')).forEach(id=>{
+    const t=TRAINEES[id], rv=REVIEWS[id]||null, pr=progressOf(rv,ds.length);
+    ds.forEach(d=>{
+      const k=dk(d), r=revDay(rv,d), e=evidence(d,t), sc=(r&&r.scores)||{}, qs=(t.questions&&t.questions[k])||[];
+      let mins=0; e.ses.forEach(b=>{ mins+=((t.vid&&t.vid[b.key]&&t.vid[b.key].a)||0)/60; });
+      const st=r&&r.approved?'معتمد':(t.submitted&&t.submitted[k]?'بانتظار الاعتماد':'قيد العمل');
+      rows.push([t.name||'',id,pr.pct,'اليوم '+d.num,st,e.sd+'/'+e.ses.length,Math.round(mins),e.tc+'/'+e.tt,qs.length,qs.join(' | '),sc.att!=null?sc.att:'',sc.rev!=null?sc.rev:'',sc.tasks!=null?sc.tasks:'',sc.part!=null?sc.part:'',sc.quiz!=null?sc.quiz:'',r&&r.approved?dayTotal(r):'',(r&&r.note)||'',fmt(t.submitted&&t.submitted[k]),fmt(r&&r.approvedAt)]);
+    });
+  });
+  const csv='\uFEFF'+rows.map(r=>r.map(c=>{ c=String(c==null?'':c); if(/^[=+\-@]/.test(c)) c="'"+c; return '"'+c.replace(/"/g,'""')+'"'; }).join(',')).join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='CSM_Training_Report_'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+
 /* ---------- viewing-time heartbeat ---------- */
 async function beat(){
   if(ADMIN||!VIEW||document.visibilityState!=='visible') return;
@@ -953,5 +982,183 @@ async function boot(){
   else { LOAD='ready'; render(); }
 }
 boot();
+/* ---------- Word reports (per day / whole program) ---------- */
+const AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const rClean = s => String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/ِ/g,'').trim();
+function arDate(ts){
+  if(!ts) return '';
+  const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Amman',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(ts));
+  const g=t=>(p.find(x=>x.type===t)||{}).value;
+  return g('day')+' '+AR_MONTHS[+g('month')-1]+' '+g('year');
+}
+const inputTs = v => v ? new Date(v+'T12:00:00+03:00').getTime() : 0;
+const REP_DATES={};   // per trainee: {from,to}
+const repDates = uid => REP_DATES[uid]||(REP_DATES[uid]={from:'',to:''});
+function dayTs(t,rv,d){
+  const k=dk(d), r=revDay(rv,d);
+  return (t.submitted&&t.submitted[k]) || (r&&r.approvedAt) || 0;
+}
+function tasksLine(b){
+  return ((b&&b.tasks)||[]).map(x=>'تاسك '+x.code+': '+rClean(x.title).replace(/ — /g,': ')+'.').join(' ');
+}
+function startOf(b){ return String(b.time||'').split('–')[0]; }
+function endOf(b){ return String(b.time||'').split('–')[1]||''; }
+function timelineRows(d, dateStr){
+  const bl=d.blocks, q=bl.find(b=>b.type==='quiz'), ses=bl.filter(b=>b.type==='session'),
+        bt=bl.find(b=>b.type==='break-task'), tf=bl.find(b=>b.type==='task-free'), cl=bl.find(b=>b.type==='closing');
+  const out=[], dcell='اليوم '+d.num+(dateStr?'<br><span class="sm">'+esc(dateStr)+'</span>':'');
+  if(ses[0]){
+    const first=q||ses[0];
+    out.push([dcell, startOf(first)+'–'+endOf(ses[0]), q?'اختبار + الجلسة التدريبية الأولى':'الجلسة التدريبية الأولى',
+      q ? [rClean(q.note)+'.','الجلسة الأولى: '+rClean(ses[0].subtitle)+'.'] : [rClean(ses[0].subtitle)+'.']]);
+  }
+  if(bt&&ses[1]){
+    out.push([dcell, startOf(bt)+'–'+endOf(ses[1]), 'تاسكات + الجلسة التدريبية الثانية',
+      [tasksLine(bt),'الجلسة الثانية: '+rClean(ses[1].subtitle)+'.']]);
+  }
+  if(tf&&cl){
+    let act, last;
+    if(cl.parts&&cl.parts.length){
+      act='تاسكات + '+rClean(cl.title).replace('الجلسة التدريبية الثالثة — ','الجلسة الثالثة (')+')';
+      last='الجلسة الثالثة: '+cl.parts.map(p=>rClean(p.h).replace(/ — /g,' ')).join('، ')+'، ثم اختبار شفهي.';
+    } else if(cl.finalQuiz){
+      act='التاسك الثابت + الجلسة الختامية العامة'; last='الجلسة الختامية العامة للبرنامج: الاختبار الختامي الشامل، ثم اختبار شفهي.';
+    } else { act='تاسكات + جلسة ختامية'; last='الجلسة الختامية: اختبار شفهي.'; }
+    out.push([dcell, startOf(tf)+'–'+endOf(cl), act, [tasksLine(tf), last]]);
+  }
+  return out;
+}
+const hx = s => esc(s);
+function table(head, rows, widths){
+  const w=i=>widths&&widths[i]?` style="width:${widths[i]}"`:'';
+  return '<table class="t" border="1" cellspacing="0" cellpadding="5" width="100%" dir="rtl" style="border-collapse:collapse"><thead><tr>'+head.map((h,i)=>`<th bgcolor="#E3F1EE"${w(i)}>${h}</th>`).join('')+'</tr></thead><tbody>'+
+    rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+}
+function secHead(num,ar,en){ return `<table class="band" width="100%" cellspacing="0" cellpadding="6" dir="rtl"><tr><td bgcolor="#0F6B5E" style="background:#0F6B5E"><font color="#FFFFFF"><b>${num}&nbsp; ${ar} &nbsp;|&nbsp; ${en}</b></font></td></tr></table>`; }
+function noteLines(txt){
+  return String(txt||'').split(/\r?\n/).map(s=>s.replace(/^\s*[-•·]\s*/,'').trim()).filter(Boolean);
+}
+function bullets(items){ return items.map(s=>`<p class="b"><span class="ar">◀</span> ${s}</p>`).join(''); }
+function marksRow(d,r){
+  const mx=MAXP(d.num), sc=(r&&r.scores)||{};
+  return CRIT.filter(([c])=>mx[c]!=null).map(([c,l])=>[l, sc[c]!=null?sc[c]:'—', '/ '+mx[c]]);
+}
+function dayStatus(t,rv,d){ const k=dk(d), r=revDay(rv,d); return r&&r.approved?'معتمد':(t.submitted&&t.submitted[k]?'بانتظار الاعتماد':'قيد العمل'); }
+function wrapDoc(title, body){
+  const now=arDate(Date.now()).split(' ').slice(1).join(' ');
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(title)}</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+@page Section1{size:595.3pt 841.9pt;margin:36pt 36pt 36pt 36pt;mso-page-orientation:portrait;}
+div.Section1{page:Section1;}
+body{font-family:Cairo,Arial,sans-serif;direction:rtl;font-size:10.5pt;color:#222;}
+p{margin:0 0 6pt 0;direction:rtl;text-align:right;}
+h1{font-size:20pt;color:#0F6B5E;text-align:center;margin:14pt 0 2pt 0;}
+.en{text-align:center;font-size:10pt;font-weight:bold;color:#444;margin:0 0 2pt 0;}
+.sub{text-align:center;font-size:9pt;color:#777;margin:0 0 10pt 0;}
+table{border-collapse:collapse;width:100%;direction:rtl;}
+table.top td{background:#0F6B5E;color:#fff;font-weight:bold;padding:6pt 10pt;font-size:10pt;}
+table.band td{background:#0F6B5E;color:#fff;font-weight:bold;padding:6pt 10pt;font-size:11pt;}
+table.t th{background:#E3F1EE;border:1pt solid #999;padding:5pt;font-size:10pt;text-align:right;}
+table.t td{border:1pt solid #999;padding:5pt;vertical-align:top;font-size:10pt;text-align:right;}
+table.info td{border:1pt solid #999;padding:6pt;font-size:10.5pt;text-align:right;}
+table.info td.k{background:#F1F5F4;font-weight:bold;width:32%;}
+.sm{font-size:8.5pt;color:#666;}
+.b{margin:0 0 6pt 0;} .ar{color:#B9740F;}
+.gap{height:10pt;}
+.foot{border-top:1pt solid #999;margin-top:14pt;padding-top:6pt;text-align:center;font-size:9pt;color:#777;}
+a{color:#1155CC;}
+<\/style></head><body><div class="Section1">${body}<div class="foot">إعداد: قسم الجودة — فريق نجاح العملاء &nbsp;│&nbsp; فداء يوسف &nbsp;│&nbsp; رِواء &nbsp;│&nbsp; ${esc(now)}</div></div></body></html>`;
+}
+function headBlock(titleExtra){
+  const now=arDate(Date.now()).split(' ').slice(1).join(' ');
+  return `<table class="top" width="100%" cellspacing="0" cellpadding="6" dir="rtl"><tr><td bgcolor="#0F6B5E" style="background:#0F6B5E"><font color="#FFFFFF"><b>تقرير متابعة تدريب موظف جديد &nbsp;│&nbsp; New Hire Training Report</b></font></td><td bgcolor="#0F6B5E" style="background:#0F6B5E;text-align:left"><font color="#FFFFFF"><b>قسم الجودة والتدريب &nbsp;│&nbsp; رِواء</b></font></td></tr></table>
+<h1>تقرير متابعة التدريب${titleExtra?' — '+titleExtra:''}</h1><p class="en">New Hire Onboarding &amp; Training Report</p><p class="sub">قسم الجودة والتدريب &nbsp;|&nbsp; فريق نجاح العملاء &nbsp;|&nbsp; رِواء &nbsp;|&nbsp; ${esc(now)}</p>`;
+}
+function infoTable(rows){
+  return '<table class="info" border="1" cellspacing="0" cellpadding="6" width="100%" dir="rtl" style="border-collapse:collapse">'+rows.map(([k,v])=>`<tr><td class="k" bgcolor="#F1F5F4" width="32%"><b>${k}</b></td><td>${v}</td></tr>`).join('')+'</table>';
+}
+function saveDoc(name, html){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/msword;charset=utf-8'}));
+  a.download=name+'.doc'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function topicDesc(d){
+  const parts=d.blocks.filter(b=>b.type==='session').map(b=>rClean(b.subtitle).replace(/[.،\s]+$/,''));
+  const cl=d.blocks.find(b=>b.type==='closing'&&b.parts&&b.parts.length);
+  if(cl) parts.push(rClean(cl.title).replace('الجلسة التدريبية الثالثة — ','')+': '+cl.parts.map(x=>rClean(x.h).replace(/ — /g,' ')).join('، '));
+  return parts.join('. ')+'.';
+}
+function reportProgram(uid){
+  const t=TRAINEES[uid], rv=REVIEWS[uid]||null, ds=days(), N=ds.length, p=progressOf(rv,N);
+  const tss=ds.map(d=>dayTs(t,rv,d)).filter(Boolean);
+  const rd=repDates(uid), from=inputTs(rd.from)||(tss.length?Math.min.apply(null,tss):0), to=inputTs(rd.to)||(tss.length?Math.max.apply(null,tss):0);
+  let per='الأيام 1 – '+N+' من البرنامج التدريبي';
+  if(from&&to) per+=' (من '+arDate(from)+' إلى '+arDate(to)+')'; else if(from) per+=' (من '+arDate(from)+')'; else if(to) per+=' (حتى '+arDate(to)+')';
+  let body=headBlock('');
+  body+=infoTable([
+    ['اسم المتدرب &nbsp;│&nbsp; Trainee Name',esc(t.name||'')],
+    ['القسم &nbsp;│&nbsp; Department','فريق نجاح العملاء (CSM) — مدير حساب / موظف نجاح عملاء'],
+    ['المسؤولة عن التدريب &nbsp;│&nbsp; Trainer','فداء يوسف'],
+    ['الفترة المشمولة بالتقرير &nbsp;│&nbsp; Period',esc(per)],
+    ['عدد أيام التدريب &nbsp;│&nbsp; Days',p.n+' يوم معتمد من '+N+' &nbsp;(نسبة الإنجاز '+p.pct+'%'+(p.n?'، معدل العلامات '+p.avg+'/100':'')+')'],
+    ['تاريخ إعداد التقرير &nbsp;│&nbsp; Report Date',esc(arDate(Date.now()))]
+  ]);
+  body+='<div class="gap"></div>'+secHead('١','الجدول الزمني للتدريب','Daily Training Timeline')+'<div class="gap"></div>';
+  let rows=[]; ds.forEach(d=>{ const ts=dayTs(t,rv,d); rows=rows.concat(timelineRows(d,ts?arDate(ts):'').map(r=>[r[0],r[1],r[2],r[3].map(esc).join('<br>')])); });
+  body+=table(['التاريخ','الوقت','الجلسة / النشاط','التفاصيل'],rows,['12%','13%','22%','53%']);
+  body+='<div class="gap"></div>'+secHead('٢','المواضيع التي تمت تغطيتها','Topics Covered')+'<div class="gap"></div>';
+  body+=table(['#','الموضوع &nbsp;│&nbsp; Topic','الوصف'],ds.map((d,i)=>[
+    String(i+1), esc(d.titleAr)+'<br><span class="sm">'+esc(d.titleEn)+'</span>',
+    esc(topicDesc(d))
+  ]),['5%','27%','68%']);
+  body+='<div class="gap"></div>'+secHead('٣','التقييم والملاحظات','Evaluation &amp; Notes')+'<div class="gap"></div>';
+  body+=table(['اليوم','الحالة','الجلسات المنجزة','التاسكات','الأسئلة','العلامة'],ds.map(d=>{
+    const k=dk(d), r=revDay(rv,d), e=evidence(d,t), qs=(t.questions&&t.questions[k])||[];
+    return ['اليوم '+d.num, dayStatus(t,rv,d), e.sd+'/'+e.ses.length, e.tc+'/'+e.tt, String(qs.length), r&&r.approved?dayTotal(r)+'/100':'—'];
+  }));
+  body+='<div class="gap"></div><p><b>ملاحظات المدرب</b></p>';
+  let any=false;
+  ds.forEach(d=>{ const r=revDay(rv,d), ls=noteLines(r&&r.note); if(ls.length){ any=true; body+=`<p><b>اليوم ${d.num}</b></p>`+bullets(ls.map(esc)); } });
+  if(!any) body+='<p>—</p>';
+  body+='<div class="gap"></div>'+secHead('٤','مسار التدريب التفاعلي','Interactive Training Path')+'<div class="gap"></div>'+bullets([
+    'استُخدم في التدريب مسار التدريب التفاعلي، وهو صفحة إلكترونية يدخلها المتدرب برمز خاص به، وتُفتح فيها أجزاء اليوم التدريبي بالتسلسل.',
+    'يعتمد المدرب الجلسة يدوياً بعد تقديمها، فتُفتح للمتدرب التاسكات الخاصة بها، ويؤشّر على كل تاسك بعد تطبيقه.',
+    'لا تُفتح الجلسة التالية إلا بعد تأشير تاسكات الجلسة السابقة، وهكذا حتى نهاية اليوم.',
+    'في نهاية اليوم يرسل المتدرب اليوم للاعتماد، فيراجعه المدرب ويضع علاماته ويعتمده، ثم يُفتح اليوم التالي. وكل يوم معتمد يضيف 20% إلى نسبة إكمال البرنامج.']);
+  body+='<div class="gap"></div><p>مرجع برنامج التدريب ومحتواه:<br><a href="https://fyousef-2023.github.io/CSM_Training_Program/">https://fyousef-2023.github.io/CSM_Training_Program/</a></p>'+
+    '<p>تم خلال التدريب شرح جميع البرامج التشغيلية المستخدمة وكل ما يخص البورتال CSM Portal: <a href="https://fyousef-2023.github.io/CSM-PORTAL/#quality">https://fyousef-2023.github.io/CSM-PORTAL/#quality</a>، وكيفية الاطلاع والحصول على المعلومة الخاصة بالمنصة ذاتها من المصادر المعرفية.</p>';
+  saveDoc('تقرير_تدريب_'+String(t.name||uid).replace(/[\\/:*?"<>|]/g,'').trim(), wrapDoc('تقرير تدريب '+(t.name||''),body));
+}
+function reportDay(uid,di){
+  const t=TRAINEES[uid], rv=REVIEWS[uid]||null, d=days()[di], k=dk(d), r=revDay(rv,d), e=evidence(d,t), qs=(t.questions&&t.questions[k])||[];
+  const ts=dayTs(t,rv,d);
+  let mins=0; e.ses.forEach(b=>{ mins+=((t.vid&&t.vid[b.key]&&t.vid[b.key].a)||0)/60; });
+  let body=headBlock('اليوم '+d.num);
+  body+=infoTable([
+    ['اسم المتدرب &nbsp;│&nbsp; Trainee Name',esc(t.name||'')],
+    ['القسم &nbsp;│&nbsp; Department','فريق نجاح العملاء (CSM) — مدير حساب / موظف نجاح عملاء'],
+    ['المسؤولة عن التدريب &nbsp;│&nbsp; Trainer','فداء يوسف'],
+    ['اليوم التدريبي &nbsp;│&nbsp; Day','اليوم '+d.num+': '+esc(d.titleAr)+(ts?' — '+esc(arDate(ts)):'')],
+    ['حالة اليوم &nbsp;│&nbsp; Status',dayStatus(t,rv,d)+(r&&r.approved?' ('+dayTotal(r)+'/100)':'')],
+    ['تاريخ إعداد التقرير &nbsp;│&nbsp; Report Date',esc(arDate(Date.now()))]
+  ]);
+  body+='<div class="gap"></div>'+secHead('١','الجدول الزمني لليوم','Day Timeline')+'<div class="gap"></div>';
+  body+=table(['التاريخ','الوقت','الجلسة / النشاط','التفاصيل'],timelineRows(d,ts?arDate(ts):'').map(x=>[x[0],x[1],x[2],x[3].map(esc).join('<br>')]),['12%','13%','22%','53%']);
+  body+='<div class="gap"></div>'+secHead('٢','ما أنجزه المتدرب','Completed')+'<div class="gap"></div>';
+  body+=bullets(['الجلسات المنجزة: '+e.sd+' من '+e.ses.length+'.','التاسكات المطبّقة: '+e.tc+' من '+e.tt+'.']);
+  if(qs.length) body+='<p><b>أسئلة المتدرب</b></p>'+bullets(qs.map(esc));
+  body+='<div class="gap"></div>'+secHead('٣','التقييم والملاحظات','Evaluation &amp; Notes')+'<div class="gap"></div>';
+  body+=table(['البند','العلامة','من'],marksRow(d,r).concat([['<b>المجموع</b>', r&&r.approved?'<b>'+dayTotal(r)+'</b>':'—','/ 100']]));
+  const ls=noteLines(r&&r.note);
+  body+='<div class="gap"></div><p><b>ملاحظات المدرب</b></p>'+(ls.length?bullets(ls.map(esc)):'<p>—</p>');
+  saveDoc('تقرير_تدريب_'+String((t.name||uid)).replace(/[\\/:*?"<>|]/g,'').trim()+'_اليوم_'+d.num, wrapDoc('تقرير اليوم '+d.num+' — '+(t.name||''),body));
+}
+document.addEventListener('input',e=>{
+  if(!SEL||!e.target) return;
+  if(e.target.id==='repFrom') repDates(SEL).from=e.target.value;
+  if(e.target.id==='repTo') repDates(SEL).to=e.target.value;
+});
 </script>
 </body></html>
