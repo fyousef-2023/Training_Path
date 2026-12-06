@@ -568,7 +568,7 @@ Object.assign(EN,{
  'نسبة مشاهدة تسجيلات الجلسات من المدة المطلوبة (75% من كل تسجيل)':'Share of the required recording viewing time (75% of each recording)',
  'متوسط نتائج التاسكات: الأسئلة حسب الصحيح، والتاسكات المفتوحة بالإكمال':'Average task results: questions by correct answers, open tasks by completion',
  'يقيّمها المدرب بحسب مشاركتك وأسئلتك خلال اليوم':'Rated by the trainer based on your participation and questions during the day',
- 'الاختبارات':'Quizzes','الإجابات الصحيحة ÷ أسئلة كل اختبار':'Correct answers ÷ the questions of each quiz','كل اختبار':'Each quiz','نقاط':'points',
+ 'الاختبارات':'Quizzes','الإجابات الصحيحة ÷ أسئلة كل اختبار':'Correct answers ÷ the questions of each quiz','كل اختبار':'Each quiz','توزيع النقاط':'Points split','نقاط':'points',
  'هذه علامتك النهائية بعد اعتماد المدرب.':'This is your final mark after trainer approval.',
  'النقاط المحسوبة تتحدّث تلقائياً مع تقدّمك؛ وتُضاف نقاط المشاركة وتُعتمد العلامة النهائية من المدرب.':'Calculated points update automatically as you progress; participation points are added and the trainer approves the final mark.'
 });
@@ -847,7 +847,7 @@ function evidence(d,t){
 }
 function taskKeys(d){ const o=[]; let i=0; d.blocks.forEach(b=>{ (b.tasks||[]).forEach(tk=>{ o.push({key:'d'+d.num+'_t'+i, t:tk, b}); i++; }); }); return o; }
 function quizBlocks(d){ return d.blocks.filter(b=>b.type==='quiz'&&b.qz&&b.qz.length); }
-function quizWeighted(d,t){ const qb=quizBlocks(d); if(!qb.length) return 0; const m=MAXP(d.num).quiz||0; let s=0; qb.forEach(b=>{ const r=t.quiz&&t.quiz[b.key]; if(r&&r.n) s+=r.c/r.n; }); return s*m/qb.length; }
+function quizWeighted(d,t){ const qb=quizBlocks(d); if(!qb.length) return 0; const m=MAXP(d.num).quiz||0; let s=0; qb.forEach(b=>{ const r=t.quiz&&t.quiz[b.key]; const w=(b.qw!=null)?b.qw:m/qb.length; if(r&&r.n) s+=r.c/r.n*w; }); return s; }
 function autoQuiz(d,t){ const qb=quizBlocks(d); if(!qb.length) return null; let c=0,n=0; qb.forEach(b=>{ const r=t.quiz&&t.quiz[b.key]; if(r){ c+=r.c; n+=r.n; } else n+=b.qz.length; }); return {c,n}; }
 function suggest(d,t){
   const e=evidence(d,t), mx=MAXP(d.num), f=(a,b,m)=>b?Math.round(m*a/b):0;
@@ -962,11 +962,12 @@ function gradeCalc(d){
   let rv=0; ses.forEach(b=>{ const v=b.video; rv += (v&&v.avail&&v.need) ? Math.min(1,(v.active||0)/v.need) : (b.status==='done'?1:0); });
   let nt=0, sum=0, tc=0, base=0;
   d.blocks.forEach(b=>{ for(let n=0;n<(b.nt||0);n++){ const key='d'+d.num+'_t'+(base+n), rs=(tr.tres||{})[key]; if(rs){ sum+=rs.f; tc++; } else if((tr.ticks||{})[key]){ sum+=1; tc++; } } base+=(b.nt||0); nt+=(b.nt||0); });
-  let qc=0, qn=0, qd=0, qb=0, qsum=0; const qparts=[];
-  d.blocks.forEach(b=>{ if(b.type==='quiz'&&b.nq){ qb++; const r=(tr.quiz||{})[b.key]; if(r){ qc+=r.c; qn+=r.n; qd++; qsum+=r.c/r.n; qparts.push(r.c+'/'+r.n); } else { qn+=b.nq; qparts.push('—/'+b.nq); } } });
+  let qc=0, qn=0, qd=0, qb=0, qsum=0; const qparts=[], qws=[];
+  const nqb=d.blocks.filter(b=>b.type==='quiz'&&b.nq).length;
+  d.blocks.forEach(b=>{ if(b.type==='quiz'&&b.nq){ qb++; const w=(b.qw!=null)?b.qw:(mx.quiz||0)/nqb; qws.push(w); const r=(tr.quiz||{})[b.key]; if(r){ qc+=r.c; qn+=r.n; qd++; qsum+=r.c/r.n*w; qparts.push(r.c+'/'+r.n); } else { qn+=b.nq; qparts.push('—/'+b.nq); } } });
   const f=(a,b,m)=>b?Math.round(m*a/b):0;
   return {mx, ses:ses.length, sd, rvp:ses.length?Math.round(rv*100/ses.length):0, nt, tc, avg:nt?Math.round(sum*100/nt):0, qs:((tr.questions||{})[k]||[]).length, qc, qn, qd, qb,
-    pts:{att:f(sd,ses.length,mx.att), rev:f(rv,ses.length,mx.rev), tasks:f(sum,nt,mx.tasks), quiz:(mx.quiz&&qb)?Math.round(qsum*mx.quiz/qb*10)/10:0}, qparts};
+    pts:{att:f(sd,ses.length,mx.att), rev:f(rv,ses.length,mx.rev), tasks:f(sum,nt,mx.tasks), quiz:(mx.quiz&&qb)?Math.round(qsum*10)/10:0}, qparts, qws};
 }
 function gradeTable(d,ap,r){
   const g=gradeCalc(d), mx=g.mx, sc=(r&&r.scores)||{};
@@ -975,7 +976,7 @@ function gradeTable(d,ap,r){
    ['rev','مراجعة مادة الجلسات','نسبة مشاهدة تسجيلات الجلسات من المدة المطلوبة (75% من كل تسجيل)', g.rvp+'%'],
    ['tasks','تطبيق التاسكات','متوسط نتائج التاسكات: الأسئلة حسب الصحيح، والتاسكات المفتوحة بالإكمال', g.tc+'/'+g.nt+' · '+g.avg+'%'],
    ['part','المشاركة وطرح الأسئلة','يقيّمها المدرب بحسب مشاركتك وأسئلتك خلال اليوم', g.qs+' '+T('سؤال')],
-   ['quiz','الاختبارات',T('الإجابات الصحيحة ÷ أسئلة كل اختبار')+(g.qb>1?' — '+T('كل اختبار')+' '+(mx.quiz/g.qb)+' '+T('نقاط'):' ('+g.qn+' '+T('سؤالاً')+')'), g.qd?g.qparts.join(' · '):'—']
+   ['quiz','الاختبارات',T('الإجابات الصحيحة ÷ أسئلة كل اختبار')+(g.qb>1?(g.qws.every(x=>x===g.qws[0])?' — '+T('كل اختبار')+' '+(Math.round(g.qws[0]*100)/100)+' '+T('نقاط'):' — '+T('توزيع النقاط')+': '+g.qws.map(x=>Math.round(x*100)/100).join(' + ')):' ('+g.qn+' '+T('سؤالاً')+')'), g.qd?g.qparts.join(' · '):'—']
   ].filter(x=>mx[x[0]]!=null);
   let auto=0, autoMax=0;
   const body=rows.map(([c,l,how,prog])=>{
